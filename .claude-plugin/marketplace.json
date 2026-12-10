@@ -1,0 +1,16 @@
+{
+  "name": "abusezero",
+  "owner": {
+    "name": "AbuseZero",
+    "email": "support@abusezero.com",
+    "url": "https://abusezero.com"
+  },
+  "description": "The AbuseZero skill: set up, run and monitor AbuseZero, the abuse prevention API for SaaS.",
+  "plugins": [
+    {
+      "name": "abusezero",
+      "source": "./",
+      "description": "Set up, run and monitor AbuseZero, the abuse prevention API for SaaS: onboarding, integration code, policies, webhooks, monitoring and support."
+    }
+  ]
+}

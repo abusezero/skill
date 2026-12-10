@@ -1,0 +1,13 @@
+{
+  "name": "abusezero",
+  "displayName": "AbuseZero",
+  "description": "Set up, run and monitor AbuseZero, the abuse prevention API for SaaS: onboarding, integration code, policies, webhooks, monitoring and support.",
+  "author": {
+    "name": "AbuseZero",
+    "email": "support@abusezero.com",
+    "url": "https://abusezero.com"
+  },
+  "homepage": "https://abusezero.com/skill",
+  "repository": "https://github.com/abusezero/skill",
+  "keywords": ["abusezero", "abuse prevention", "free trial abuse", "sign-up credits", "api"]
+}
