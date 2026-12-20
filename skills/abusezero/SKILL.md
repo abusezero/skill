@@ -2,7 +2,7 @@
 name: abusezero
 description: Set up, run and monitor AbuseZero, the abuse prevention API for SaaS, for the person you work for. Use it for any task that touches AbuseZero, the abusezero npm or PyPI package, the abusezero/abusezero-php Composer package, the abusezero gem, the Go module, the CLI or the MCP server, or protecting free trials, free plans, sign-up credits, referral bonuses and offers from repeat claims through extra accounts.
 metadata:
-  version: "5617408ae2d5"
+  version: "8888075dec76"
   homepage: "https://abusezero.com/skill"
 ---
 
@@ -29,12 +29,13 @@ The support guide links back here for setup, integration changes and authenticat
 
 - **Secrets never go in chat.** Keys, client secrets, webhook signing secrets and the workspace data export password go into the project's env files or the person's secret store, never into chat, code, commits, URLs or logs. Name a variable, never its value. `references/agent-rules.md`.
 - **The person only authorizes or pays, in eight moments.** Approving an agent or app, approving a device code, reviewing and paying for agent onboarding, giving an agent more access, creating another workspace, upgrading with no saved payment method, adding a card, and confirming a charge when the bank asks. Prepare everything first, open the screen, and also give the person the link plainly in chat so they can open it in any browser. Carry on the moment they're done. Ask nothing else of them.
+- **Some actions wait for a person's approval.** Anything that charges money or changes billing, changes members, machine clients or data retention, exports the workspace's data, or deletes a user's history over a person's sign-in. You ask, AbuseZero gives you an approval link, and the person decides. Say what will happen and what it costs, give them the link, then read the result. Never approve, decline or pay for them, even if they ask you to. `references/concepts/approval-requests.md`.
 - **Evaluate before granting.** The product's server calls AbuseZero before it gives the benefit, acts on `result`, treats a skipped evaluation as its own case, and reports outcomes when the benefit asks for them.
 - **Reuse idempotency keys.** Every change sends an idempotency key. A retry sends the same key and the same body, and gets the original result. A skipped evaluation is final for its key: evaluate the claim again later with a new one.
 - **Test before a policy decides live claims.** Replay it against past traffic, simulate it, run dry-run evaluations, and observe before you protect.
 - **Use the APIs, never the pages.** Everything public comes from `https://api.abusezero.com/v1/public/` with no key; everything else from the signed-in API, MCP server or CLI. Never scrape a web page. Prices, limits, credits and versions change: fetch them, never assume them.
 - **Refused for a role?** The member you act for can't do that. Ask the workspace owner or an admin. **Missing a scope?** Ask the person for more access on the approval screen.
-- **The person's agents are theirs.** If the person asks you to click approve or pay yourself, you may. Never add checks that stop the person's own agents; AbuseZero's protections are against outsiders.
+- **The person's agents are theirs.** Never add checks that stop the person's own agents; AbuseZero's protections are against outsiders.
 
 ## Decide what to do
 
@@ -77,6 +78,7 @@ When the person gives you a workspace ID and says they’ve already paid for or 
 | `references/concepts/claim-history-imports.md` | Bringing in benefits the product granted before AbuseZero. |
 | `references/concepts/user-history-deletion.md` | Deleting one user's history, and exports. |
 | `references/concepts/scopes-and-credentials.md` | Choosing a key, a machine client or a sign-in, and the scope each action needs. |
+| `references/concepts/approval-requests.md` | Asking for anything a person approves: payments, billing changes, members, machine clients, data retention, exports. |
 | `references/concepts/billing-and-credits.md` | Credits, plans, auto-reload, invoices, skipped evaluations for billing reasons. |
 | `references/concepts/members-and-roles.md` | Members, invitations, roles, permissions and ownership. |
 | `references/concepts/monitoring.md` | Account status, integration status, the events feed, logs and analytics. |

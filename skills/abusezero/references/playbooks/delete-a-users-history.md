@@ -31,7 +31,7 @@ const deletion = await abusezero.requestDataDeletion({
 }, "delete-user-4821");
 ```
 
-With the CLI, `abusezero data-deletions create --selector '<the selector>' --idempotency-key delete-user-4821` asks you to confirm, because the deletion is permanent. In a non-interactive run, add `--yes`.
+With the CLI, `abusezero data-deletions create --selector '<the selector>' --idempotency-key delete-user-4821` asks you to confirm, because the deletion is permanent. In a non-interactive run, add `--yes`. A server key or a machine client starts the deletion right away. With your sign-in, the answer is an approval request: give the person its `approval_url`, and read the deletion from its `result` once it's `completed` (`references/concepts/approval-requests.md`).
 
 - `IMPORTS_IN_PROGRESS`: an import is adding rows. Retry when it's `added`.
 - `DELETION_IN_PROGRESS`: this user's history is already being deleted.

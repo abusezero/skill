@@ -20,7 +20,7 @@ Each entry gives the symptom, the calls that check it, and the fix. Every error 
 
 **`KEY_TYPE_NOT_ALLOWED` (403).** A publishable key reached a server endpoint, or a server key the browser. Use a secret or restricted key on the server and the publishable key on pages.
 
-**`KEY_PERMISSION_DENIED` (403).** The key lacks the scope named in the message. For `operations:management`, no key works: use your sign-in, or a machine client where the action doesn't need a member's own sign-in.
+**`KEY_PERMISSION_DENIED` (403).** The key lacks the scope named in the message. For `operations:management`, no key works: use your sign-in.
 
 **`OAUTH_SCOPE_REQUIRED` (403).** Your sign-in lacks the scope: `references/playbooks/ask-for-more-access.md`.
 
@@ -36,7 +36,7 @@ Each entry gives the symptom, the calls that check it, and the fix. Every error 
 
 **`BENEFIT_NOT_FOUND` (404).** `benefit` is the benefit's key, such as `pro_trial`, not its ID. Check with `npx abusezero@latest benefits list --output table`.
 
-**`INVALID_FIELD`, `UNSUPPORTED_FIELD` or `MALFORMED_JSON`.** `error.field` names the field. Compare the request with the evaluation fields in `references/concepts/evaluations.md`. A custom identifier must be registered, with its key version, before it's sent. `MALFORMED_JSON` means the body isn't JSON, or `Content-Type: application/json` is missing.
+**`INVALID_FIELD`, `UNSUPPORTED_FIELD` or `MALFORMED_JSON`.** `error.field` names the field. `UNSUPPORTED_FIELD` is a field the action doesn't define, on every endpoint and MCP tool, and `INVALID_FIELD` a value it can't take. Compare the request with the evaluation fields in `references/concepts/evaluations.md`. A custom identifier must be registered, with its key version, before it's sent. `MALFORMED_JSON` means the body isn't JSON, or `Content-Type: application/json` is missing.
 
 **`IP_NOT_ROUTABLE` (422).** `context.ip` is a private, loopback or documentation address, often the server's own or a load balancer's. Send the visitor's public IP from the trusted proxy's forwarded headers, or leave it out.
 
@@ -126,6 +126,18 @@ Each entry gives the symptom, the calls that check it, and the fix. Every error 
 **An export is `failed` with `too_many_rows`.** Request fewer days.
 
 **`EXPORT_NOT_READY` (409).** Wait until its `state` is `complete`.
+
+## Approval requests
+
+**An approval request stays `waiting`, or a payment stays `requires_action`.** Nobody has decided yet, or the payment method was declined and the owner hasn't chosen another one. Give the person the link again, and check that they have the right role: `references/concepts/approval-requests.md` says who approves what.
+
+**`APPROVAL_REQUEST_NOT_FOUND` (404).** Another connection made the request, or the ID is wrong. Read it with the same machine client or sign-in that asked.
+
+**`APPROVALS_WAITING_LIMIT` (429).** Too many requests wait in the workspace. Have the owner or an admin review them, then retry.
+
+**`EXPORT_APPROVAL_REQUIRED` (403).** This connection didn't ask for that workspace data export, or nobody approved it. Request a new one and give the person the link.
+
+**A machine client's secret is missing from the result.** It's returned only the first time the approved request is read. Ask to rotate the secret, and read the new request once it's approved.
 
 ## The AbuseZero CLI and MCP server
 

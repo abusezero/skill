@@ -1,6 +1,6 @@
 # Rotate keys and secrets
 
-Replace a credential when it may have leaked, before it expires, or when someone who knew it leaves. Rolling and revoking API keys, and showing or rotating webhook signing secrets, need `operations:management`, which an API key never holds: use your sign-in or a machine client. Rotating a machine client's secret or revoking it needs your own sign-in. Listing keys and reading request and audit logs need only `operations:general`.
+Replace a credential when it may have leaked, before it expires, or when someone who knew it leaves. Rolling and revoking API keys, and showing or rotating webhook signing secrets, need `operations:management`, which only a person's sign-in holds, so use yours. Revoking a machine client needs your sign-in too. Rotating a machine client's secret is something you ask for, and a member with **Create and revoke keys** approves: `references/concepts/approval-requests.md`. Listing keys and reading request and audit logs need only `operations:general`.
 
 ## A secret or restricted key, without downtime
 
@@ -24,7 +24,9 @@ It doesn't expire, and it can't be rolled or revoked. It only sends browser data
 
 ## A machine client's secret
 
-Rotating a machine client's secret is immediate: the old secret and every token issued with it stop at once. Deploy the new secret straight away, ideally in the same step. To change a machine client's scopes, create a new one, deploy it, then revoke the old one.
+Ask for the rotation and give the person the approval link. The moment they approve it, the old secret and every token issued with it stop working. Read the approved request at once: the new secret is in `result.secret` that one time. Write it straight into its destination and deploy it. Choose a time when the jobs that use it can wait.
+
+To change a machine client's scopes, ask for a new one, deploy it, then revoke the old one.
 
 ## A webhook signing secret
 

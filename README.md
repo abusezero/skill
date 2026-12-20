@@ -36,6 +36,10 @@ Docs pages and help articles aren't copied in. The skill lists them, and agents 
 
 abusezero.com is the skill's source, and this repository is a copy of it, updated with every release. The whole skill is also at https://abusezero.com/skill.md. Agents check for a newer skill before each task with `npx abusezero@latest skill status`.
 
+## License
+
+This repository's contents are licensed under the [MIT License](LICENSE), including the skill instructions, reference files and examples. The AbuseZero service, SDKs and CLI are covered by their own terms and licenses.
+
 ## Learn more
 
 - Developer docs: https://docs.abusezero.com/docs

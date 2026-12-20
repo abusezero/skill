@@ -72,7 +72,7 @@ No. Builder is pay as you go: buy a credit pack and use it as you go.
 New evaluations are skipped when the workspace runs out of credits. Auto-reload can replenish the balance. While it's off, the low-credit alert emails the workspace when usage is on pace to run out soon.
 
 **Can the plan change?**
-A higher plan on the same or a longer billing period, Builder to Pro or Scale included, or yearly billing on the same plan, can be done for the owner with a saved payment method. Canceling, downgrading, switching to monthly billing and moving to a higher plan on a shorter billing period are the owner's, in **Workspace settings → Subscription**.
+A higher plan on the same or a longer billing period, Builder to Pro or Scale included, or yearly billing on the same plan, can be asked for through the API, and the owner approves and pays. Canceling, downgrading, switching to monthly billing and moving to a higher plan on a shorter billing period are the owner's, in **Workspace settings → Subscription**.
 
 **Where are invoices?**
 The owner's invoices are readable through the API, and in **Workspace settings → Billing**.
@@ -94,13 +94,16 @@ Read the legal documents (`GET https://api.abusezero.com/v1/public/legal`) and g
 ## Access and security
 
 **Why does the agent need management access?**
-Keys, members, payments and data retention are in `operations:management`. Without it, the agent can't create the server's key, set up auto-reload or invite the team, and it has to ask the person each time.
+Keys, members, payments and data retention are in `operations:management`. Without it, the agent can't create the server's key, or ask for things like auto-reload and invitations.
+
+**Can the agent spend money or add people on its own?**
+No. It can ask to buy credits, upgrade, change billing, invite or remove a member, create a machine client, change data retention or export the workspace's data. Nothing changes until a person with the right role approves it on AbuseZero's own page. `references/concepts/approval-requests.md`
 
 **Can the person see what the agent did?**
 Yes. The audit trail, **Developers → OAuth apps** and the request logs show which connection did what, with the agent's own name as it reported it. Emails for actions an agent can take name the agent.
 
 **How is the agent disconnected?**
-**Developers → OAuth apps → Disconnect**. Its access ends at once.
+**Developers → OAuth apps → Disconnect**. Its access ends at once. If it created API keys or machine clients that still work in the open workspace, the same dialog lists them, so the person can choose which to revoke too. Disconnecting through the API, the MCP server or the CLI doesn't revoke what it created.
 
 **Can the person limit what their agent does?**
 Yes, with the controls they already have: they choose the agent's scopes on the approval screen, the agent never does more than their own role allows, and they can disconnect it at any time. Respect a limit they set, and don't build other guardrails against their own agent.

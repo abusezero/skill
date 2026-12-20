@@ -61,7 +61,7 @@ Server code never loads in the browser, and the browser entry point never loads 
 | The product's server, evaluating claims and reporting outcomes | A restricted key with `operations:general` | It needs nothing more. Store it as `ABUSEZERO_SECRET_KEY`. |
 | A server or tool that also changes benefits and policies | A restricted key with `operations:general` and `operations:configuration`, or a secret key | A secret key holds both: broad access, but never management. |
 | The product's pages | The publishable key (`pk_…`) | It only sends browser data, so it's safe in page source. |
-| CI, scheduled jobs and cloud agents that run without a person | A machine client | It belongs to the workspace, keeps working when people leave, and can hold any of the three scopes. |
+| CI, scheduled jobs and cloud agents that run without a person | A machine client | It belongs to the workspace, keeps working when people leave, and holds `operations:general`, `operations:configuration` or both. |
 | An AI app working with the workspace | The AbuseZero MCP server, signed in with OAuth | The person approves it once; the app sees only the tools its scopes allow. |
 
 Details: `references/concepts/scopes-and-credentials.md`.

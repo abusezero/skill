@@ -30,7 +30,7 @@ Pages without a bundler load the standalone script from abusezero.com instead. I
 
 ## Consent
 
-When the product's consent tool keeps the script from loading, the page sends `unavailable:not_loaded` as the device token, and the evaluation records `not_loaded`. When the visitor declines consent, the token records `consent_declined`. Both are expected; nothing needs fixing. The browser SDK's consent options are in https://docs.abusezero.com/docs/tools/browser-sdk#consent. Which consent the product asks for is the person's decision; wire the option to whatever their consent tool decides.
+When the script doesn't load on the page, because the product's consent tool kept it from loading or the browser couldn't fetch it, the page sends `unavailable:not_loaded` as the device token, and the evaluation records `not_loaded`. When the visitor declines consent, the token records `consent_declined`. Both are expected; nothing needs fixing. The browser SDK's consent options are in https://docs.abusezero.com/docs/tools/browser-sdk#consent. Which consent the product asks for is the person's decision; wire the option to whatever their consent tool decides.
 
 ## Content Security Policy
 

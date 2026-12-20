@@ -29,7 +29,7 @@ Each workspace pays in one currency: `USD`, `EUR`, `GBP`, `AED`, `AUD`, `CAD`, `
 - **You never choose a currency for the person.** Agent setup takes none; the person's approval and payment screens suggest one, and they can change it there.
 - **A request that sends `currency` must send the workspace's.** Another one returns `CURRENCY_MISMATCH`. Leave it out to use the workspace's.
 - **Changing the currency** switches the plan and credit purchases at once and charges nothing; the next plan charge is in the new currency. Past invoices keep theirs, and an auto-reload that's on keeps the amount and currency it was saved in until it's saved again. Agree the change with the owner first.
-- **UPI is offered only in `INR`.** The person pays by UPI on screen and approves it in their UPI app; you can't pay by UPI for them. A monthly plan paid by UPI renews with UPI AutoPay, which payment method reads return as type `upi`, with no card digits. In `INR`, a card pays a yearly plan (its first payment and renewals), auto-reload, credit purchases you make through the API, and plan changes over ₹15,000 (monthly to yearly, and Pro to Scale on yearly billing). Leaving `INR` needs a card in the workspace, and UPI AutoPay is removed when the currency changes.
+- **UPI is offered only in `INR`.** The person pays by UPI on screen and approves it in their UPI app; you can't pay by UPI for them. A monthly plan paid by UPI renews with UPI AutoPay, which payment method reads return as type `upi`, with no card digits. In `INR`, a card pays a yearly plan (its first payment and renewals), auto-reload, credit purchases you ask for through the API, and plan changes over ₹15,000 (monthly to yearly, and Pro to Scale on yearly billing). Leaving `INR` needs a card in the workspace, and UPI AutoPay is removed when the currency changes.
 
 Read more: https://docs.abusezero.com/docs/api-reference/billing#currencies
 
@@ -39,27 +39,31 @@ Read more: https://docs.abusezero.com/docs/api-reference/billing#currencies
 |---|---|---|
 | Read the plan, period, renewal date, usage, credit history, daily usage, limits, Enterprise plans and account status | You, with any credential holding `operations:general`, API keys included | `operations:general` |
 | Read invoices, payment methods, billing details, the upcoming charge, a payment's progress, and get a quote for a plan change | You, when you act for the owner | `operations:general` |
-| Save billing details, choose what stays active over the limit | You, when you act for the owner | `operations:configuration` |
-| Buy credits, upgrade, switch monthly to yearly, undo a scheduled downgrade, resume a canceled subscription, pay an overdue invoice, set up or change auto-reload, change the workspace's currency, choose the default payment method, reorder backup payment methods, remove a payment method, redeem an Enterprise plan code | You, when you act for the owner (a saved payment method for charges) | `operations:management` |
+| Choose what stays active over the limit | You, when you act for the owner | `operations:configuration` |
+| Save billing details | You ask, when you act for the owner. The owner approves it. | `operations:configuration` |
+| Buy credits, upgrade, switch monthly to yearly, pay an overdue invoice | You ask, when you act for the owner. The owner approves it and pays with a saved payment method. | `operations:management` |
+| Undo a scheduled downgrade, resume a canceled subscription, set up or change auto-reload, change the workspace's currency, choose the default payment method, reorder backup payment methods, remove a payment method, redeem an Enterprise plan code | You ask, when you act for the owner. The owner approves it. | `operations:management` |
 | Upgrade with no saved payment method | The owner, on the billing approval screen you link (`"kind": "upgrade"`) | One of the eight moments |
 | Add a card | The owner, on the billing approval screen you link (`"kind": "add_payment_method"`) | One of the eight moments |
-| Confirm a charge when the bank asks | The person, on the secure payment page you link | One of the eight moments |
+| Confirm a charge when the bank asks | The owner, on the page at the payment's `payment_page_url` | One of the eight moments |
 | Cancel, downgrade (including Pro or Scale to Builder), switch yearly to monthly, move to a higher plan on a shorter billing period | The owner, in the dashboard | Never through the API |
 
-The owner's billing actions, such as payments, invoices and payment methods, work over a person's sign-in only when that person is the workspace owner. A machine client counts as the owner only if the owner created it. Admins and other members can't manage billing.
+The owner's billing actions, such as payments, invoices and payment methods, work over a person's sign-in only when that person is the workspace owner. A machine client counts as the owner only if the owner created it. It never holds `operations:management`, but it can still ask for anything in the table the owner approves. Admins and other members can't manage billing.
+
+Nothing you ask for changes or charges anything until the owner approves it on AbuseZero's own page: `references/concepts/approval-requests.md`. The owner can pick another payment method there when one is declined, and confirm the charge with their bank.
 
 ## Auto-reload and the low-credit alert
 
-- **Auto-reload** buys credits automatically as the workspace uses them, charging the default payment method on its own. Its `usage_percent` says when it runs: each time `75`, `80` or `90` percent of the usable credits the workspace had right after credits were last added is used. In `INR` it charges a card: the default when it's a card, otherwise the first card among the backups, and with no card in the workspace turning it on returns `PAYMENT_METHOD_REQUIRED`. Agree when it runs and its amount with the person before you turn it on.
+- **Auto-reload** buys credits automatically as the workspace uses them, charging the default payment method on its own. Its `usage_percent` says when it runs: each time `75`, `80` or `90` percent of the usable credits the workspace had right after credits were last added is used. In `INR` it charges a card: the default when it's a card, otherwise the first card among the backups, and with no card in the workspace turning it on returns `PAYMENT_METHOD_REQUIRED`. Agree when it runs and its amount with the person before you ask for it.
 - **The low-credit alert** emails the workspace on its own when credits would run out soon at the current pace. There's nothing to set, and it isn't sent while auto-reload is on.
 - **Backup payment methods.** Every saved payment method other than the default is a backup payment method, in an order the owner sets. When an automatic charge is declined, AbuseZero tries the backups in order. The default can't be removed.
 
 ## When payments fail
 
-A failed renewal or purchase leaves an overdue invoice. Evaluations can be skipped with `billing_overdue` until it's paid. Pay it with a saved payment method, or send the owner the secure payment page link when the bank needs them to confirm. A workspace can also be suspended (`WORKSPACE_SUSPENDED`): every request is refused, reads included, and only AbuseZero's team can help. `references/playbooks/low-credits-and-failed-payments.md`.
+A failed renewal or purchase leaves an overdue invoice. Evaluations can be skipped with `billing_overdue` until it's paid. Ask to pay it with a saved payment method, and give the owner the link. A workspace can also be suspended (`WORKSPACE_SUSPENDED`): every request is refused, reads included, and only AbuseZero's team can help. `references/playbooks/low-credits-and-failed-payments.md`.
 
-## Agent onboarding credits
+## Agent setup bonus
 
-A workspace created through agent onboarding gets free credits after its first successful purchase, once per workspace. Don't quote an amount to the person; the workspace's credit history shows the grant once it's made.
+A workspace created through agent onboarding gets the agent setup bonus after its first successful purchase, once per workspace. `agent_setup_bonus_credits` in the price quote and in the onboarding session's start and status says how many credits it is for the plan and period. Quote that number, and only for a workspace you set up through agent onboarding; never promise credits the API didn't return. A workspace created with an Enterprise plan code doesn't get it. Once granted, credit history lists it as `agent_setup_bonus`.
 
 Read more: https://docs.abusezero.com/docs/developer-faq#credits

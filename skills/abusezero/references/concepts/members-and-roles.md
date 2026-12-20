@@ -22,7 +22,7 @@ Members are the people in a workspace. Each workspace has exactly one owner. Rol
 | Create and revoke keys | API keys and machine clients |
 | Manage members | Inviting, changing and removing members, and resending or canceling invitations. The owner and admins only; it can't be granted |
 
-Over a person's sign-in, an action needs both the scope and the member's permission. API keys and machine clients use their scopes instead. For members and invitations, they can only list them: changing them needs a member's own sign-in. A refusal for a permission returns `PERMISSION_REQUIRED`: ask the workspace owner or an admin to do it, or to grant the permission.
+Over a person's sign-in, an action needs both the scope and the member's permission. API keys and machine clients use their scopes instead. An API key can only list members and invitations. A machine client can also ask for a change, which a person approves. A refusal for a permission returns `PERMISSION_REQUIRED`: ask the workspace owner or an admin to do it, or to grant the permission.
 
 ## Team seats
 
@@ -34,11 +34,10 @@ Any credential with `operations:general`, an API key or machine client included,
 
 With `operations:management` over a member's own sign-in, and as far as that member may:
 
-- invite a member, resend or cancel an invitation;
-- change a member's role or permissions;
-- remove a member.
+- ask to invite a member, change a member's role or permissions, or remove a member. The owner or an admin approves it before anything changes: `references/concepts/approval-requests.md`;
+- resend or cancel an invitation, which happens at once.
 
-Only the owner invites, promotes, demotes or removes admins. Inviting someone sends them an email; they accept it themselves, in the dashboard.
+Only the owner invites, promotes, demotes or removes admins, and only the owner approves those requests. Once an invitation is approved, AbuseZero emails the person, who accepts it themselves in the dashboard.
 
 ## What stays with the person
 

@@ -6,8 +6,8 @@ An action was refused. Find out whether it's the scope or the role, and ask the 
 
 | Code | Cause | Who can fix it |
 |---|---|---|
-| `OAUTH_SCOPE_REQUIRED` | Your sign-in lacks the scope the action needs, because a scope was turned off when it was approved. | The person, on the approval screen. |
-| `KEY_PERMISSION_DENIED` | The API key lacks the scope. For `operations:management`, no key ever has it. | You, with a restricted key that has the scope. For management, with your sign-in, or a machine client where the action doesn't need a member's own sign-in. |
+| `OAUTH_SCOPE_REQUIRED` | Your sign-in lacks the scope the action needs, because a scope was turned off when it was approved. A machine client lacks a scope it wasn't given, and never holds `operations:management`. | The person, on the approval screen. For a machine client, use your sign-in, or ask for a new machine client with the scope. |
+| `KEY_PERMISSION_DENIED` | The API key lacks the scope. For `operations:management`, no key ever has it. | You, with a restricted key that has the scope. For management, with your sign-in. |
 | `PERMISSION_REQUIRED` | The member you act for lacks the permission or role. | The workspace owner or an admin. |
 | `MEMBER_SIGN_IN_REQUIRED` | The action needs a member's own sign-in, and you used an API key or a machine client. | You, with your sign-in. |
 | `OWNER_REQUIRED` | The action is the workspace owner's, such as payments, invoices and payment methods. | The owner, signed in, or a machine client the owner created. |
@@ -35,6 +35,10 @@ Tell the person which action needs which permission, and who can give it:
 > Adding a member needs the owner or an admin of the Acme workspace. Either they can invite Sam themselves in **Workspace settings → Members & access**, or the owner can make you an admin.
 
 Never work around a role: don't use a different credential to do what the member you act for isn't allowed to.
+
+## Waiting for approval isn't a refusal
+
+When the answer is an approval request or a payment with `requires_action`, nothing was refused. A person approves it on AbuseZero's own page: give them the link, then read the result. `references/concepts/approval-requests.md`
 
 ## Actions no scope covers
 

@@ -63,7 +63,7 @@ When the package is upgraded, update every page to the new address.
 ## 6. Content Security Policy and consent
 
 - If the site sets a Content Security Policy, add the sources under **Content Security Policy** in **Developers → Browser SDK → Script → View install code**, exactly.
-- When the product's consent tool keeps the script from loading, send `unavailable:not_loaded` as the device token.
+- When the script doesn't load on the page, because the product's consent tool kept it from loading or the browser couldn't fetch it, send `unavailable:not_loaded` as the device token.
 
 ## 7. Verify
 

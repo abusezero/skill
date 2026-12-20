@@ -20,14 +20,15 @@ The scopes are independent; none includes another. A credential needs the one sc
 | Restricted key | `rk_…` | The product's server | `operations:general`, `operations:configuration` or both, as chosen; changeable later |
 | Publishable key | `pk_…` | The product's pages | Browser data only |
 | OAuth access token | Opaque | The AbuseZero CLI, MCP clients, OAuth apps and agent sign-ins | Any of the three, as the person approved, in the workspaces they can reach |
-| Machine client | A client ID and secret | Scripts, CI and cloud agents, through the REST API, the CLI and the MCP server | Any of the three, as chosen, in the one workspace it belongs to |
+| Machine client | A client ID and secret | Scripts, CI and cloud agents, through the REST API, the CLI and the MCP server | `operations:general`, `operations:configuration` or both, as chosen, in the one workspace it belongs to |
 
-- **No API key holds `operations:management`.** A request with an API key alone never reaches it, the MCP server connected with a key included. Use an OAuth sign-in, a device code or a machine client.
+- **No API key holds `operations:management`.** A request with an API key alone never reaches it, the MCP server connected with a key included. Use a person's OAuth sign-in, in the browser or with a device code.
 - **OAuth acts for a person.** A sign-in has the person's role and permissions in each workspace. Scopes never replace member permissions, so a connection never does more than the member who approved it may do. Removing the person from the workspace ends the sign-in's access there.
-- **Machine clients belong to the workspace.** They keep working when their creator leaves, changes role, resets a password or changes email, until revoked. Their scopes and name never change: to change them, create a new one, deploy it, then revoke the old one. Their scopes decide their access, without member permissions, with two exceptions. Actions that need a member's own sign-in, such as changes to members and invitations, listing or changing machine clients and authorized apps, notifications and workspace data exports, return `MEMBER_SIGN_IN_REQUIRED`. The owner's billing actions, such as payments, invoices and payment methods, work only for a machine client the owner created (`OWNER_REQUIRED`). The actions table marks each one.
+- **No machine client holds `operations:management` either.** It can still ask for what a person approves, such as an invitation or a credit purchase: `references/concepts/approval-requests.md`.
+- **Machine clients belong to the workspace.** They keep working when their creator leaves, changes role, resets a password or changes email, until revoked. Their scopes and name never change: to change them, create a new one, deploy it, then revoke the old one. Their scopes decide their access, without member permissions, with two exceptions. Actions that need a member's own sign-in, such as listing or revoking machine clients and authorized apps, resending or canceling an invitation, notifications and workspace data exports, return `MEMBER_SIGN_IN_REQUIRED`. The owner's billing actions, such as payments, invoices and payment methods, work only for a machine client the owner created (`OWNER_REQUIRED`). The actions table marks each one.
 - **Agent sign-ins last.** An agent's OAuth sign-in renews every time it's used and ends after a year without use, or when it's disconnected, the person resets their password or signs out everywhere, or the person leaves the workspace.
 - **Keys expire if set to.** A key's expiry is 1 to 3,650 days or none. Expiring keys email the workspace owner and admins beforehand. Rolling a key replaces it without downtime: the old key keeps working for a chosen period.
-- **Secrets show once.** A new key's secret, or a machine client's, comes back once, in the response. Store it at once: `references/agent-rules.md`.
+- **Secrets show once.** A new key's secret comes back once, in the response. A machine client's comes back once, in the first read after a person approves it. Store it at once: `references/agent-rules.md`.
 
 ## Which credential where
 
@@ -64,8 +65,8 @@ An agent can say who it is with each request: its own name and a run ID, through
 
 | Code | Meaning | What to do |
 |---|---|---|
-| `KEY_PERMISSION_DENIED` | The API key lacks the scope. | Use a key with the scope. For `operations:management`, use an OAuth sign-in, or a machine client where the action doesn't need a member's own sign-in. |
-| `OAUTH_SCOPE_REQUIRED` | The sign-in lacks the scope. | Ask the person for more access: `references/playbooks/ask-for-more-access.md`. |
+| `KEY_PERMISSION_DENIED` | The API key lacks the scope. | Use a key with the scope. For `operations:management`, use a person's OAuth sign-in. |
+| `OAUTH_SCOPE_REQUIRED` | The sign-in or machine client lacks the scope. | Ask the person for more access: `references/playbooks/ask-for-more-access.md`. |
 | `PERMISSION_REQUIRED` | The member lacks the permission or role. | Ask the workspace owner or an admin. |
 | `WORKSPACE_REQUIRED` | An OAuth request has no workspace. | Send `AbuseZero-Workspace`, or select a workspace on the MCP server. |
 | `WORKSPACE_ACCESS_DENIED` | The credential can't reach that workspace, or the member is suspended in it. | Choose a workspace the credential belongs to. If suspended, contact the workspace's owner. |

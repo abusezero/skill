@@ -63,7 +63,7 @@ Then read the integration status. Report to the person in a few lines what's set
 ## Other ways to connect
 
 - **An AI app over MCP:** add `https://mcp.abusezero.com/mcp` as a remote MCP server. The app opens the same approval screen.
-- **CI or a cloud runner:** a machine client, created with `operations:management` (`references/concepts/scopes-and-credentials.md`). Its secret goes into the runner's secret settings as `ABUSEZERO_CLIENT_SECRET`, with `ABUSEZERO_CLIENT_ID`.
+- **CI or a cloud runner:** a machine client (`references/concepts/scopes-and-credentials.md`). You ask for it, and a member with **Create and revoke keys** approves it (`references/concepts/approval-requests.md`). Its secret goes into the runner's secret settings as `ABUSEZERO_CLIENT_SECRET`, with `ABUSEZERO_CLIENT_ID`.
 - **A new workspace:** the onboarding approval screen, already signed in: `references/playbooks/onboard-a-new-customer.md`.
 
 ## When the sign-in ends

@@ -24,7 +24,7 @@ Read the request logs for the evaluation requests' status and errors. Every eval
 
 Treat it as unauthorized until proven otherwise:
 
-1. The person disconnects it in **Developers → OAuth apps** at once, or you do, with `operations:management`.
+1. The person disconnects it in **Developers → OAuth apps** at once, or you do, with `operations:management`. In the dashboard, the same dialog lists the API keys and machine clients the app created in the open workspace that still work: the person selects them, so they're revoked too.
 2. Read the audit trail for what that connection did (`GET /v1/audit-logs`): each entry's `connection` is the app's OAuth client ID and `reported_agent` is what the agent said about itself. In the dashboard, **View activity** next to the app opens the audit trail filtered to it.
 3. Rotate every secret it could have read: `references/playbooks/rotate-keys.md`.
 4. Tell the person what you found.
@@ -33,13 +33,17 @@ Treat it as unauthorized until proven otherwise:
 
 Tell the person to decline it and not approve it. A real approval screen only appears because the person asked their own agent for it. For a device sign-in, the code on the screen also matches the one their agent shows.
 
+## "An email says approval is needed"
+
+A machine client in the workspace asked for something a person approves. The button in the email opens the approval request on AbuseZero, and the page says who asked and what will happen. If nobody expected it, tell the person to decline it, then find out which machine client asked and what uses it. Revoke it if nobody recognizes it: `references/concepts/approval-requests.md`.
+
 ## "An email says a key expires soon"
 
 Roll or replace the key before it expires, deploy the new secret, and let the old one lapse: `references/playbooks/rotate-keys.md`.
 
 ## "An email says a payment failed"
 
-`references/playbooks/low-credits-and-failed-payments.md`. If the bank needs the owner to confirm, give them the secure payment page link in chat.
+`references/playbooks/low-credits-and-failed-payments.md`. Ask to pay it with a saved payment method, and give the owner the payment's link in chat: they pay there, and confirm with their bank on the same page if it asks.
 
 ## "Evaluations are being skipped"
 

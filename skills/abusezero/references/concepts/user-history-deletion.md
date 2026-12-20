@@ -27,7 +27,7 @@ A deletion can't start while an import is adding rows (`IMPORTS_IN_PROGRESS`) or
 
 ### Who can run it
 
-All three steps need `operations:general`, so the product's own backend can run them with its server key when its users close their accounts. Over a person's sign-in, the member also needs the permission to delete matching history. `data_deletion.completed` is sent to webhook endpoints when a deletion finishes.
+All three steps need `operations:general`, so the product's own backend can run them with its server key when its users close their accounts. Over a person's sign-in, the member also needs the permission to delete matching history, and the deletion waits until a person approves it: `references/concepts/approval-requests.md`. `data_deletion.completed` is sent to webhook endpoints when a deletion finishes.
 
 ## Evaluation exports
 
@@ -35,6 +35,6 @@ An evaluation export is a CSV of the workspace's evaluations over a number of da
 
 ## Workspace data exports
 
-A workspace data export is a different thing: everything the requester can see in the workspace, as password-protected ZIP files. An agent may request one and sets the ZIP password, which is reusable, not one-time. Request `encryption: "aes256"` unless the person needs the tools built into Windows or macOS to open the files. Store the password like an API key, in the env file or the person's secret store, never in chat, and tell the person where it is. An API key alone can't request one, because an export holds only what its requester can see.
+A workspace data export is a different thing: everything the requester can see in the workspace, as password-protected ZIP files. An agent may request one and sets the ZIP password, which is reusable, not one-time. Request `encryption: "aes256"` unless the person needs the tools built into Windows or macOS to open the files. Store the password like an API key, in the env file or the person's secret store, never in chat, and tell the person where it is. The export starts once the person you act for approves it (`references/concepts/approval-requests.md`), and you can then download it with the same connection. An API key or a machine client can't request one, because an export holds only what its requester can see.
 
 Read more: https://docs.abusezero.com/docs/guides/export-and-delete-data

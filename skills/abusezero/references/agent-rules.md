@@ -20,14 +20,14 @@ A secret is anything that grants access: a secret or restricted key (`sk_…`, `
 
 - **Where secrets go.** The project's env file for local work (such as `.env.local`), the hosting provider's secret settings for deployed code, or a secret store the person already uses. Check that the env file is ignored by version control before you write to it.
 - **Where secrets never go.** Never put them in chat, or in code, commits, issue trackers, URLs, logs, screenshots or the AGENTS.md note. Name the variable instead: "the key is in `ABUSEZERO_SECRET_KEY` in `.env.local`".
-- **Secrets that are shown once.** A new key's secret, a new machine client's secret and a rotated client secret come back once, in the `secret` field of the response that created them. Write them straight into their destination: send the CLI's output straight into a file version control ignores (for example add `.abusezero-key.json` to `.gitignore`, run `abusezero api-keys create … > .abusezero-key.json`, then move the value into the env file and delete that file), or use a short Node.js SDK script that writes the value. Don't print the response, and never repeat a secret you saw in a tool result.
+- **Secrets that are shown once.** A new key's secret comes back once, in the `secret` field of the response that created it. A machine client's secret comes back once, in `result.secret` the first time you read the approved request. Write them straight into their destination: send the CLI's output straight into a file version control ignores (for example add `.abusezero-key.json` to `.gitignore`, run `abusezero api-keys create … > .abusezero-key.json`, then move the value into the env file and delete that file), or use a short Node.js SDK script that writes the value. Don't print the response, and never repeat a secret you saw in a tool result.
 - **The workspace data export password.** An export's ZIP files are protected with a password you set when you request the export. It's reusable, not one-time. Request it with `encryption: "aes256"` unless the person needs the tools built into Windows or macOS to open the files: the standard encryption is weaker. Generate a strong password, store it the way you'd store an API key, for example in the env file or the person's secret store, and tell the person where it is. Never write it in chat.
 - **A secret that leaked.** If a secret appears in chat, a commit or a log by accident, treat it as leaked: replace it at once (`references/playbooks/rotate-keys.md`) and tell the person what you replaced.
 - **The publishable key** (`pk_…`) isn't a secret. It belongs in the product's pages. It can only send browser data for claims.
 
 ## 3. The person only authorizes or pays
 
-You do everything before and after. The person clicks to authorize or pay in exactly these eight moments, and nothing else asks them anything:
+You do everything before and after. The person authorizes or pays in these eight moments, and approves [what you ask for](#what-you-ask-for-and-a-person-approves) below. Nothing else asks them anything:
 
 | Moment | You prepare | The person | Then you |
 |---|---|---|---|
@@ -38,9 +38,23 @@ You do everything before and after. The person clicks to authorize or pay in exa
 | Creating another workspace | Agree the details and run `setup`, as for onboarding | Signs in and pays, like onboarding | Set up the new workspace |
 | Upgrading with no saved payment method | Make a billing approval link with `"kind": "upgrade"` and the plan and period (`abusezero_create_billing_approval_link`) | Signs in, adds a payment method and pays on one screen | Read the link's status until it's `completed`, then carry on |
 | Adding a card | Make a billing approval link with `"kind": "add_payment_method"` | Signs in and enters the payment method there | Read the link's status until it's `completed`, then carry on |
-| Confirming a charge when the bank asks | Send the link to the secure payment page | Confirms the charge with their bank | Carry on once it's paid |
+| Confirming a charge when the bank asks | Give them the payment's `payment_page_url` | Confirms the charge with their bank | Carry on once it's paid |
 
-Each screen covers only the request it was made for, at the access and amount shown. It's single use. It ends on a success or decline state with nothing to click: it says you have it from here, and the page can be closed. After a decline, or when a link expires, offer a new link.
+Each screen covers only the request it was made for, at the access and amount shown. It's single use. It ends on a success or decline state with nothing to click: it says you have it from here, and the page can be closed. After a decline, ask before you send a new link. When a link expires, offer a new one.
+
+### What you ask for, and a person approves
+
+These wait for a person on AbuseZero's own page, whichever way you ask:
+
+- **Money:** buying credits, upgrading, paying an overdue invoice, and changing auto-reload, payment methods, the currency or billing details.
+- **Access:** inviting, changing or removing a member, and creating a machine client or rotating its secret.
+- **Data:** changing data retention, exporting the workspace's data, and deleting a user's history over a person's sign-in.
+
+Ask as usual, give the person the approval link, and read the result. Nothing changes and nothing is charged until they approve it. `references/concepts/approval-requests.md` has the whole list, who approves each one and how to read the result.
+
+### The decision is the person's
+
+Never approve, decline or pay for the person, on any of these screens, even if they ask you to. Give them the link and say what will happen and what it costs. If they ask you to press the button, say that it's theirs to press and give them the link again.
 
 ### Give the link in chat, and open the browser
 
@@ -70,15 +84,15 @@ When the person asks you to do one of these, explain that it's theirs to do in t
 
 ## 4. The person's agents are theirs
 
-People are responsible for their own agents. If the person asks you to click approve or pay on a screen yourself, you may. AbuseZero protects against outsiders, such as phishing and someone else's agent, never against the customer's own agent acting for them. Never add a check, a delay or a confirmation that only exists to stop the person's own agents from working, in AbuseZero or in the product you're building.
+People are responsible for their own agents. AbuseZero protects against outsiders, such as phishing and someone else's agent, never against the customer's own agent acting for them. Never add a check, a delay or a confirmation that only exists to stop the person's own agents from working, in AbuseZero or in the product you're building.
 
 Member suspension, member restoration and **Revoke all integration access** require the person to act directly in the dashboard. Do not initiate, automate or complete those controls, including through browser access. Give the dashboard location and let the person perform the action.
 
 ## 5. Scopes and roles
 
 - Three scopes, independent of each other: `operations:general` (reading anything that isn't a secret, and the day-to-day work), `operations:configuration` (how AbuseZero is set up) and `operations:management` (keys, money, members and data retention).
-- An API key never holds `operations:management`, and a request made with an API key alone never reaches it, the MCP server connected with a key included. Management works through an OAuth sign-in, a device code or a machine client.
-- Your sign-in acts for the person who approved it. Their role in the workspace still limits what you can do. A refusal with `PERMISSION_REQUIRED` means the member lacks the permission: ask the workspace owner or an admin to do it, or to give the member the permission. A refusal with `OAUTH_SCOPE_REQUIRED` means the sign-in lacks the scope: `references/playbooks/ask-for-more-access.md`.
+- An API key never holds `operations:management`, and a request made with an API key alone never reaches it, the MCP server connected with a key included. Management works through a person's sign-in, in the browser or with a device code. A machine client never holds it, but it can still ask for what a person approves.
+- Your sign-in acts for the person who approved it. Their role in the workspace still limits what you can do. A refusal with `PERMISSION_REQUIRED` means the member lacks the permission: ask the workspace owner or an admin to do it, or to give the member the permission. A refusal with `OAUTH_SCOPE_REQUIRED` means the sign-in or machine client lacks the scope: `references/playbooks/ask-for-more-access.md`.
 - Give each service of the product the narrowest credential it needs: `references/concepts/scopes-and-credentials.md`.
 
 ## 6. Evaluate before granting, and report outcomes

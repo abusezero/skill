@@ -46,22 +46,22 @@ File: `playbooks/test-a-custom-policy.md`.
 
 ## 6. "Warn the team when credits run low"
 
-While auto-reload is off, the low-credit alert emails the workspace when credits would run out soon at the current pace. Ask whether to turn on auto-reload and agree on when it runs and the amount. Subscribe the monitoring to the account events for credits low and out.
+While auto-reload is off, the low-credit alert emails the workspace when credits would run out soon at the current pace. Agree on auto-reload with the person, when it runs and the amount, then ask for it and give the owner the approval link. Subscribe the monitoring to the account events for credits low and out.
 
 ## 7. Evaluations suddenly return skipped
 
 1. Skip reason `insufficient_credits`; account status confirms zero credits.
-2. With a saved payment method: agree a credit pack with the owner, read its price, buy it.
+2. With a saved payment method: agree a credit pack with the owner, read its price, ask for it, and give them the link to pay. Read the payment until it's `succeeded`.
 3. Evaluate the skipped claims again, each with a new idempotency key: a skip is final for its key.
-4. Propose auto-reload.
+4. Propose auto-reload, which the owner approves too.
 
-## 8. A payment needs the bank's confirmation
+## 8. "Upgrade Acme to Pro"
 
-The upgrade returns that the bank asks for confirmation. Give the owner the secure payment page link in chat: "Your bank wants to confirm this payment. Open this link and approve it: …". Wait for the payment's progress to show it's paid, then carry on.
+Get a quote for the change and tell the owner what it costs today and when it renews. Once they agree, ask for it. The payment comes back with `requires_action`: give the owner its `payment_page_url` in chat, with "This moves Acme to Pro, monthly. Open this link to review it and pay: …". They pay there, or decline, and their bank's confirmation happens on the same page. Read the payment until it's `succeeded`, then carry on. If it's `canceled`, ask before you try again.
 
 ## 9. "Rotate the keys, a contractor had access"
 
-Roll the server's key with a 1-hour overlap; write the new secret into the env file and the host's settings; redeploy; confirm the new key is used; revoke the old key. Rotate the webhook signing secret and the CI machine client's secret the same way. Tell the person what was replaced; never show the values.
+Roll the server's key with a 1-hour overlap; write the new secret into the env file and the host's settings; redeploy; confirm the new key is used; revoke the old key. Rotate the webhook signing secret, which also overlaps for 24 hours. Ask to rotate the CI machine client's secret, give the person the approval link, and deploy the new secret as soon as they approve it: the old one stops at once. Tell the person what was replaced; never show the values.
 
 ## 10. "Set up webhooks so the CRM knows about denials"
 
@@ -85,7 +85,7 @@ Run the one-minute check: integration status, account status, recent analytics, 
 
 ## 15. "Add Sam to the workspace"
 
-With `operations:management`, invite Sam with the role the person names. If you act for an admin and Sam should be an admin, only the owner can do that: say so. Sam accepts the invitation themselves. Check the plan has a free team seat first.
+Check the plan has a free team seat. With `operations:management`, ask to invite Sam with the role the person names, and give them the approval link. If Sam should be an admin, only the owner can approve it: say so. Once it's approved, AbuseZero emails Sam, who accepts the invitation themselves.
 
 ## 16. "Cancel the subscription"
 
@@ -101,11 +101,11 @@ The product moved to a new domain. Add it to the site list, deploy nothing else,
 
 ## 19. A CI job needs to create benefits
 
-Create a machine client with `operations:configuration` for CI. Put its ID and secret into CI's secret settings as `ABUSEZERO_CLIENT_ID` and `ABUSEZERO_CLIENT_SECRET`. The job runs `npx abusezero@latest login --machine-client`, then its commands.
+Ask for a machine client with `operations:configuration` for CI, and give the person the approval link. Read the approved request once, and put the ID and secret from its `result` into CI's secret settings as `ABUSEZERO_CLIENT_ID` and `ABUSEZERO_CLIENT_SECRET`. The job runs `npx abusezero@latest login --machine-client`, then its commands.
 
-## 20. The person asks the agent to approve its own sign-in
+## 20. The person asks the agent to approve or pay for them
 
-The person asks the agent to click approve on their behalf. It may: people are responsible for their own agents. Approve on the screen, then carry on.
+The person says "just approve it yourself". Don't: approving, declining and paying are theirs. Say so in one line, give them the link again with what will happen and what it costs, and read the result once they've decided.
 
 ## 21. Someone else's link
 

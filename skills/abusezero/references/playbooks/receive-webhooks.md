@@ -56,7 +56,7 @@ export async function handleAbuseZeroEvent(event: WebhookEvent) {
 
 Deploy the handler at a public HTTPS URL first. Then add the endpoint, with `operations:configuration`: `POST /v1/webhook-endpoints`, the MCP tool `abusezero_create_webhook_endpoint` or `npx abusezero@latest webhook-endpoints create`, with the URL, the event types and, optionally, the benefits and denied-only filter. The person can also add it in **Developers → API & Webhooks → Webhooks**.
 
-The response that adds the endpoint carries its signing secret once, in `secret`. Write it straight into the server's secret settings as `ABUSEZERO_WEBHOOK_SECRET`, and redeploy. Never print it. A retry with the same idempotency key gets `SECRET_ALREADY_SHOWN`, not the secret. To read the secret again later, use `operations:management` (`GET /v1/webhook-endpoints/{id}/secret`, `abusezero_get_webhook_signing_secret` or `webhook-endpoints secret`). Without that scope, delete the endpoint and add it again.
+The response that adds the endpoint carries its signing secret once, in `secret`. Write it straight into the server's secret settings as `ABUSEZERO_WEBHOOK_SECRET`, and redeploy. Never print it. A retry with the same idempotency key gets `SECRET_ALREADY_SHOWN`, not the secret. To read the secret again later, use `operations:management` over the owner's or an admin's sign-in (`GET /v1/webhook-endpoints/{id}/secret`, `abusezero_get_webhook_signing_secret` or `webhook-endpoints secret`). Without that scope, delete the endpoint and add it again.
 
 ## 4. Send a test event
 
@@ -82,7 +82,7 @@ Add the endpoint URL, the handler's file and the secret's variable name to the A
 
 Rotate when the secret may have leaked, or when someone who knew it leaves:
 
-1. Rotate it with `operations:management`: `POST /v1/webhook-endpoints/{id}/rotate-secret`, the MCP tool `abusezero_rotate_webhook_signing_secret` or `webhook-endpoints rotate-secret`. The person can also use the endpoint's **⋯** menu.
+1. Rotate it with `operations:management` over the owner's or an admin's sign-in: `POST /v1/webhook-endpoints/{id}/rotate-secret`, the MCP tool `abusezero_rotate_webhook_signing_secret` or `webhook-endpoints rotate-secret`. The person can also use the endpoint's **⋯** menu.
 2. Deploy the new secret beside the old one. For the next 24 hours, requests are signed with both, so pass both:
 
    ```ts

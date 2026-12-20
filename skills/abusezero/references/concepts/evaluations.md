@@ -70,7 +70,7 @@ AbuseZero keeps each skip with its claim ID for the workspace's data retention p
 
 `GET /v1/evaluations/{id}` adds `benefit`, `claim_id`, `mode`, `policy` (`id` and `version`), `created_at`, `inputs` (each identifier `received` or `missing`), `browser_data` (what reached it from the browser SDK) and, in observe mode, `observed_result`.
 
-- `GET /v1/evaluations/{id}/graph`: the association graph, the earlier claims this one connects to, with their outcomes.
+- `GET /v1/evaluations/{id}/graph`: the association graph, the other claims this one connects to, earlier or later, with their outcomes.
 - `GET /v1/evaluations/{id}/evidence`: the request exactly as received, with each signal family's assessment. Over a person's sign-in it needs the member permission to reveal personal identifiers.
 
 ## Signal families and the Risk Score

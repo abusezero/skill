@@ -28,7 +28,7 @@ A workspace can have a limited number of endpoints. Changing an endpoint's URL r
 
 ## Signing secrets
 
-Adding an endpoint returns its signing secret once, in `secret`, with `operations:configuration`. After that, reading it needs `operations:management`, and so does rotating it, and every read is recorded in the audit trail. After a rotation, requests are signed with both the old and the new secret for a while, so deploy the new one beside the old one, then remove the old one. `references/playbooks/receive-webhooks.md` has the steps and code.
+Adding an endpoint returns its signing secret once, in `secret`, with `operations:configuration`. After that, reading or rotating it needs `operations:management` over the owner's or an admin's sign-in, and every read is recorded in the audit trail. After a rotation, requests are signed with both the old and the new secret for a while, so deploy the new one beside the old one, then remove the old one. `references/playbooks/receive-webhooks.md` has the steps and code.
 
 ## Scopes
 
