@@ -8,7 +8,7 @@ Every request to AbuseZero carries one credential, and every credential reaches 
 |---|---|
 | `operations:general` | Reading anything in the workspace that isn't a secret, plus the day-to-day work: evaluations, evidence, outcomes, dry-run evaluations, simulations and replays, imports, evaluation exports, workspace data exports, user-history deletions, webhook tests and resends, notifications, support tickets, and reads of credits, usage, plan, limits and account status. |
 | `operations:configuration` | How AbuseZero is set up: benefits, custom policies, allow and block lists, custom identifiers, the browser SDK site list, webhook endpoints, workspace settings, email notification settings and billing details. |
-| `operations:management` | Keys, money, members and data retention: API keys, machine clients, authorized apps, webhook signing secrets, members and invitations, data retention, payment methods, auto-reload, buying credits, upgrades and Enterprise plan codes. |
+| `operations:management` | Keys, money, members and data retention: API keys, machine clients, authorized apps, webhook signing secrets, members and invitations, data retention, payment methods, auto-reload, buying credits, upgrades and custom plan codes. |
 
 The scopes are independent; none includes another. A credential needs the one scope each action names: `references/tables/actions.md`. The browser SDK uses a separate scope, `observations:create`, through the publishable key alone.
 

@@ -15,7 +15,7 @@ Both need `operations:general`, so any key with it can read them: `GET /v1/accou
 
 Account events reach an agent in real time when it wants them:
 
-- **The events feed**, `GET /v1/events`: a cursor-paged list of account events, with a wait option that holds the request open until the next event arrives. The AbuseZero CLI follows it with `abusezero events --follow`, and the AbuseZero MCP server has it as a tool. Use it when you have no public address.
+- **The events feed**, `GET /v1/events`: a cursor-paged list of account events, with a wait option that holds the request open until the next event arrives. The AbuseZero CLI follows it with `abusezero events --follow`, and the AbuseZero MCP server has it as a tool. Use it when you have no public address. One worker that follows the feed is enough for a workspace. When a read is refused with `429` or `503`, wait for `Retry-After`, then read again with the same cursor.
 - **Webhooks**: the same account events as webhook event types, for agents and systems with a public HTTPS address.
 
 Account events include credits running low and running out, payments received and failed, plan changes, a suspended workspace, keys expiring and created, members joining, the daily webhook limit being reached, and ownership transfers. The exact types are in `references/tables/webhook-events.md`.

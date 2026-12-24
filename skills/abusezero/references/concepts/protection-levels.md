@@ -25,4 +25,6 @@ Ask what one wrongful claim costs and how much a slower or refused real sign-up 
 | Start a custom policy from a level | `POST /v1/policies/{id}/duplicate` |
 | Compare levels on past traffic | `POST /v1/replays` with `benefit_id` and `policy_key` |
 
+Replays and simulations have their own limit for each workspace, separate from evaluations. A few run at the same time, and the next ones wait their turn. Over the limit, they return `429` `RATE_LIMITED` with a `Retry-After` header. Replays and simulations in the dashboard don't count toward it.
+
 Read more: https://docs.abusezero.com/docs/concepts/protection-levels

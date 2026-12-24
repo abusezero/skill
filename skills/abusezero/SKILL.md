@@ -2,7 +2,7 @@
 name: abusezero
 description: Set up, run and monitor AbuseZero, the abuse prevention API for SaaS, for the person you work for. Use it for any task that touches AbuseZero, the abusezero npm or PyPI package, the abusezero/abusezero-php Composer package, the abusezero gem, the Go module, the CLI or the MCP server, or protecting free trials, free plans, sign-up credits, referral bonuses and offers from repeat claims through extra accounts.
 metadata:
-  version: "8888075dec76"
+  version: "8b55677df588"
   homepage: "https://abusezero.com/skill"
 ---
 

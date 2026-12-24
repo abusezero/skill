@@ -28,7 +28,7 @@ Each entry gives the symptom, the calls that check it, and the fix. Every error 
 
 **`WORKSPACE_REQUIRED` or `WORKSPACE_ACCESS_DENIED` (403).** OAuth requests name a workspace in `AbuseZero-Workspace`, from `GET /v1/workspaces`. With the CLI: `npx abusezero@latest workspaces use <workspace_id>`. On the MCP server: `abusezero_list_workspaces`, then `abusezero_select_workspace`. `WORKSPACE_ACCESS_DENIED` also means the member is suspended in that workspace: contact its owner.
 
-**`ONBOARDING_REQUIRED` (403).** The workspace isn't created yet: it's created when its first payment goes through or an Enterprise plan code is redeemed. Finish the onboarding session, or have the owner finish it.
+**`ONBOARDING_REQUIRED` (403).** The workspace isn't created yet: it's created when its first payment goes through or a custom plan code is redeemed. Finish the onboarding session, or have the owner finish it.
 
 **`WORKSPACE_SUSPENDED` (403).** Every request is refused, reads included. Retrying doesn't help. Contact support with the `request_id`.
 
@@ -155,7 +155,7 @@ Each entry gives the symptom, the calls that check it, and the fix. Every error 
 
 ## Limits and availability
 
-**`RATE_LIMITED` (429).** Wait for `Retry-After`, then retry with the same key. Limits depend on the plan; read them from the account status. Dry-run evaluations have their own limit.
+**`RATE_LIMITED` (429).** Wait for `Retry-After`, then retry with the same key. Limits depend on the plan; read them from the account status. Dry-run evaluations have their own limit, and so do replays and simulations.
 
 **`TEMPORARILY_UNAVAILABLE` (503), `DEADLINE_EXCEEDED` (504) or `EVALUATION_PENDING` (409).** Retryable. Retry with the same key: if the first attempt finished, the original result comes back. Check service status with `GET https://api.abusezero.com/v1/public/status`.
 

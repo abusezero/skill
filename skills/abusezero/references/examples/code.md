@@ -467,7 +467,7 @@ Every public server operation has a method: pass input fields in the input array
 
 ## Ruby SDK
 
-Install the AbuseZero Ruby SDK with `gem install abusezero`, or add `gem 'abusezero', '~> 0.2'` to the Gemfile. It supports Ruby 3.3 to 4.0, with `AbuseZero::Client` and `AbuseZero::PublicClient`, which sends no credentials. A client sends one request at a time, so give each server thread its own. See the [AbuseZero Ruby SDK](https://docs.abusezero.com/docs/tools/ruby-sdk) guide.
+Install the AbuseZero Ruby SDK with `gem install abusezero`, or add `gem 'abusezero', '~> 0.4'` to the Gemfile. It supports Ruby 3.3 to 4.0, with `AbuseZero::Client` and `AbuseZero::PublicClient`, which sends no credentials. A client sends one request at a time, so give each server thread its own. See the [AbuseZero Ruby SDK](https://docs.abusezero.com/docs/tools/ruby-sdk) guide.
 
 ```ruby title="evaluate.rb"
 require 'abusezero'

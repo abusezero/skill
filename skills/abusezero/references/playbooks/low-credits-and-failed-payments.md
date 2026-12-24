@@ -12,6 +12,7 @@ Read the account status: credits, plan, limits, auto-reload and whether the work
 | `billing_overdue` | A payment is overdue. | Ask to pay the overdue invoice (step 4). |
 | `benefit_paused` | The workspace is over its plan's limits. | Reduce usage, choose what stays active over the limit, or upgrade (step 3). |
 | `service_inactive` | The workspace can't run evaluations right now. | Contact AbuseZero's team with the workspace ID: `references/playbooks/contact-support.md`. |
+| `usage_limit_reached` | The workspace has reached its usage limit. | Contact support@abusezero.com to raise it, with the workspace ID: `references/playbooks/contact-support.md`. |
 
 ## 2. Buy credits or set up auto-reload
 

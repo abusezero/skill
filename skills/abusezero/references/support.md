@@ -126,7 +126,7 @@ Use this table to choose your first search. Read the matching articles for the a
 | A key or connected app stopped working | Search the access error. Establish the intended workspace, connection and action before checking permissions or expiry. |
 | A member can't access a workspace | Search the displayed message and membership topic. Use the documented owner or administrator workflow. |
 | An unfamiliar app or unexpected account activity appears | Read the relevant account-security guidance promptly. Focus on the documented steps the person or their authorized agent can take. |
-| An approval link or an "Approval needed" email arrived | Search `approve`. Establish who asked and what would change. The decision is the person's: never approve, decline or pay for them. |
+| An approval link or an approval email arrived | Search `approve`. Establish who asked and what would change. The decision is the person's: never approve, decline or pay for them. |
 | Data, imports, exports or deletion | Search the requested operation. Explain its documented scope and result before taking an authorized action. |
 | Several unrelated requests fail at once | Read service status and the error reference. An operational status doesn't rule out a specific problem; a degraded status doesn't establish the cause of every failure. |
 

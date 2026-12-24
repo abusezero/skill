@@ -2,7 +2,7 @@
 
 Start with the [support guide](https://abusezero.com/support.md), also included as `references/support.md`, for the current public help and contact workflow. This playbook adds the connected-workspace routes.
 
-Most problems are fixed with `references/troubleshooting.md`. Contact AbuseZero's team when only they can help: a suspended workspace, `service_inactive` skips, a lost sign-in factor, a `TEMPORARILY_UNAVAILABLE` that keeps coming back, an Enterprise plan, or anything the docs don't answer.
+Most problems are fixed with `references/troubleshooting.md`. Contact AbuseZero's team when only they can help: a suspended workspace, `service_inactive` or `usage_limit_reached` skips, a lost sign-in factor, a `TEMPORARILY_UNAVAILABLE` that keeps coming back, a custom plan, or anything the docs don't answer.
 
 ## Before you write
 

@@ -10,7 +10,7 @@ Use this when the person has no AbuseZero account yet. You prepare everything in
    curl -s https://api.abusezero.com/v1/public/pricing
    ```
 
-2. Ask what the product gives away and roughly how many claims a month it expects. Explain the options in a few lines: Builder buys credit packs as it goes; Pro and Scale are monthly or yearly subscriptions with an allowance; Enterprise is arranged with AbuseZero's team. Use only the names, prices and allowances the API returned.
+2. Ask what the product gives away and roughly how many claims a month it expects. Explain the options in a few lines: Builder buys credit packs as it goes; Pro and Scale are monthly or yearly subscriptions with an allowance; a custom plan, which the pricing page calls Enterprise, is arranged with AbuseZero's team. Use only the names, prices and allowances the API returned.
 3. Agree three things with the person: the plan and period (or, for Builder, a credit pack), and the workspace name, usually the product's name.
 4. Read the exact price of that choice from the price read (`GET https://api.abusezero.com/v1/public/pricing/quote` with `plan` and `interval`, or with `plan=payg` and the pack's `amount`). The server works out the total. Tell the person the amount it returned, never one you added up. When the person chose Builder without naming an amount, there's nothing to quote: the screen shows the default pack and what's due, and they can change it there.
 5. The same read returns `agent_setup_bonus_credits`: the agent setup bonus for that plan and period. Tell the person it's added after their first payment, because you're setting the workspace up for them.
@@ -37,7 +37,7 @@ Even though the browser opened, give the person the link plainly in chat, with w
 
 The person first reviews what you prepared and can change any of it there: the workspace name, the plan with its period or credit pack, and the scopes, with all three scopes on. The screen shows what's due today and the credits it adds, and asks them to continue only if they asked their agent to set up AbuseZero. Then they sign in, or create an account, unless they're signed in already. Then they pay on one screen, under one line that repeats the final terms. If their bank asks them to confirm the charge, the secure payment page opens for it. The screen then shows a success state and can be closed.
 
-If the person has an Enterprise plan code from AbuseZero's team, they redeem it on the same screen instead of paying: they select **Have a code? Redeem it here**, sign in if they aren't already, and enter the code there. Tell them this when you give the link. Never ask for the code in chat, and never check or handle it yourself. A code doesn't add the agent setup bonus.
+If the person has a custom plan code from AbuseZero's team, they redeem it on the same screen instead of paying: they select **Have a code? Redeem it here**, sign in if they aren't already, and enter the code there. Tell them this when you give the link. Never ask for the code in chat, and never check or handle it yourself. A code doesn't add the agent setup bonus.
 
 ## 4. Wait for the result
 
@@ -45,11 +45,11 @@ If the person has an Enterprise plan code from AbuseZero's team, they redeem it 
 
 | Result | What you do |
 |---|---|
-| Paid, or an Enterprise plan code redeemed | You receive a sign-in for the new workspace with the scopes the person kept on. The workspace is selected. After a code, read the plan it gave before anything else, since it may not be the one you agreed: `npx abusezero@latest billing plan` and `npx abusezero@latest billing enterprise-plans`. Carry on with step 5. |
+| Paid, or a custom plan code redeemed | You receive a sign-in for the new workspace with the scopes the person kept on. The workspace is selected. After a code, read the plan it gave before anything else, since it may not be the one you agreed: `npx abusezero@latest billing plan` and `npx abusezero@latest billing enterprise-plans`. Carry on with step 5. |
 | Declined | Ask the person what to change, then start a new session. Don't reuse the old link. |
 | Expired | Offer a new link. If the person already paid, ask them to sign in with `npx abusezero@latest login` instead, then carry on with step 5. |
 
-Over the REST API or MCP, collect the sign-in within a day of the payment. After that, the session reads `expired` and the sign-in can't be collected.
+Over the REST API or MCP, collect the sign-in within a day of the payment. After that, or once the person ended their sign-ins, for example by resetting their password, the session reads `expired` and the sign-in can't be collected. If the person paid, ask them to sign in with `npx abusezero@latest login`. Otherwise, start a new session if they still want to go ahead.
 
 If the person changes the plan, period, pack or name before opening the link, start a new session with the new details. Give them the new link and tell them to ignore the old one, which expires on its own.
 

@@ -9,7 +9,7 @@ Never approve, decline or pay for the person, even if they ask you to. The decis
 | You ask for | Who approves it |
 |---|---|
 | Buying credits, retrying a credit purchase, moving to a higher plan, paying an overdue invoice | The workspace owner, who also pays there |
-| Auto-reload, the default payment method, the order of backup payment methods, removing a payment method, the currency, undoing a scheduled downgrade, resuming the subscription, redeeming an Enterprise plan code, billing details | The workspace owner |
+| Auto-reload, the default payment method, the order of backup payment methods, removing a payment method, the currency, undoing a scheduled downgrade, resuming the subscription, redeeming a custom plan code, billing details | The workspace owner |
 | Inviting a member, changing a member's role or permissions, removing a member | The owner or an admin. Only the owner approves changes to admins. |
 | Creating a machine client, rotating its secret | A member with **Create and revoke keys**. To approve a new secret, they must also be able to see that machine client. |
 | Changing data retention | The owner or an admin |

@@ -16,7 +16,7 @@ Prices, credit amounts, what each plan includes and every limit live in AbuseZer
 |---|---|
 | Builder | Pay as you go: the workspace buys credit packs. |
 | Pro and Scale | A monthly or yearly subscription with an allowance of credits. Once a period's allowance is used, evaluations use credits the workspace buys, from the same credit packs as Builder. |
-| Enterprise | Plans arranged with AbuseZero's team and attached to the workspace, sometimes through an Enterprise plan code. |
+| Custom plans | Plans arranged with AbuseZero's team and attached to the workspace, sometimes through a custom plan code. The API calls them `enterprise_plans`, and the pricing page calls this Enterprise. |
 
 Plans also set protected benefits, team seats, retention, rate, burst and concurrency. Read the current plans, prices and what each includes from the public API, and the exact price of a choice from its price read: the server works out the total.
 
@@ -37,12 +37,12 @@ Read more: https://docs.abusezero.com/docs/api-reference/billing#currencies
 
 | Task | Who | Scope |
 |---|---|---|
-| Read the plan, period, renewal date, usage, credit history, daily usage, limits, Enterprise plans and account status | You, with any credential holding `operations:general`, API keys included | `operations:general` |
+| Read the plan, period, renewal date, usage, credit history, daily usage, limits, custom plans and account status | You, with any credential holding `operations:general`, API keys included | `operations:general` |
 | Read invoices, payment methods, billing details, the upcoming charge, a payment's progress, and get a quote for a plan change | You, when you act for the owner | `operations:general` |
 | Choose what stays active over the limit | You, when you act for the owner | `operations:configuration` |
 | Save billing details | You ask, when you act for the owner. The owner approves it. | `operations:configuration` |
 | Buy credits, upgrade, switch monthly to yearly, pay an overdue invoice | You ask, when you act for the owner. The owner approves it and pays with a saved payment method. | `operations:management` |
-| Undo a scheduled downgrade, resume a canceled subscription, set up or change auto-reload, change the workspace's currency, choose the default payment method, reorder backup payment methods, remove a payment method, redeem an Enterprise plan code | You ask, when you act for the owner. The owner approves it. | `operations:management` |
+| Undo a scheduled downgrade, resume a canceled subscription, set up or change auto-reload, change the workspace's currency, choose the default payment method, reorder backup payment methods, remove a payment method, redeem a custom plan code | You ask, when you act for the owner. The owner approves it. | `operations:management` |
 | Upgrade with no saved payment method | The owner, on the billing approval screen you link (`"kind": "upgrade"`) | One of the eight moments |
 | Add a card | The owner, on the billing approval screen you link (`"kind": "add_payment_method"`) | One of the eight moments |
 | Confirm a charge when the bank asks | The owner, on the page at the payment's `payment_page_url` | One of the eight moments |
@@ -64,6 +64,6 @@ A failed renewal or purchase leaves an overdue invoice. Evaluations can be skipp
 
 ## Agent setup bonus
 
-A workspace created through agent onboarding gets the agent setup bonus after its first successful purchase, once per workspace. `agent_setup_bonus_credits` in the price quote and in the onboarding session's start and status says how many credits it is for the plan and period. Quote that number, and only for a workspace you set up through agent onboarding; never promise credits the API didn't return. A workspace created with an Enterprise plan code doesn't get it. Once granted, credit history lists it as `agent_setup_bonus`.
+A workspace created through agent onboarding gets the agent setup bonus after its first successful purchase, once per workspace. `agent_setup_bonus_credits` in the price quote and in the onboarding session's start and status says how many credits it is for the plan and period. Quote that number, and only for a workspace you set up through agent onboarding; never promise credits the API didn't return. A workspace created with a custom plan code doesn't get it. Once granted, credit history lists it as `agent_setup_bonus`.
 
 Read more: https://docs.abusezero.com/docs/developer-faq#credits

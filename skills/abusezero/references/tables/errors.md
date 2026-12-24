@@ -121,7 +121,7 @@ When `retryable` is `true`, retry the same request with the same idempotency key
 | `WEBHOOK_DELIVERY_NOT_FOUND` | 404 | No webhook delivery with this ID exists in the workspace, or it's older than the 30 days the delivery log keeps. | Check the delivery ID. |  |
 | `PAYMENT_NOT_FOUND` | 404 | No [payment](https://docs.abusezero.com/docs/api-reference/billing#retrieve-a-payment) with this ID exists in the workspace. | Check the payment ID. |  |
 | `INVOICE_NOT_FOUND` | 404 | There's no unpaid invoice to pay, or none with that number. | [List invoices](https://docs.abusezero.com/docs/api-reference/billing#list-invoices) and check the number. |  |
-| `CODE_INVALID` | 404 | The Enterprise plan code isn't valid or was already used. | Check the code for typos. |  |
+| `CODE_INVALID` | 404 | The custom plan code isn't valid or was already used. | Check the code for typos. |  |
 | `NOTIFICATION_NOT_FOUND` | 404 | No [notification](https://docs.abusezero.com/docs/api-reference/account-and-notifications#the-notification-object) with this ID is yours in this workspace. | List your notifications and use one of their IDs. |  |
 | `ICON_UPLOAD_NOT_FOUND` | 404 | No icon upload with this ID exists in the workspace. | Check the upload ID. |  |
 | `FILE_UNAVAILABLE` | 404 | The requested file is no longer available. | Request a new file link. If the export has expired, request a new export first. |  |
@@ -202,7 +202,7 @@ When `retryable` is `true`, retry the same request with the same idempotency key
 | `IMPORT_HELD_LIMIT` | 429 | The workspace has as many [imports](https://docs.abusezero.com/docs/api-reference/imports) open or waiting for review as it can. | Confirm or discard an import, then start the new one. |  |
 | `APPROVALS_WAITING_LIMIT` | 429 | 10 [approval requests](https://docs.abusezero.com/docs/api-reference/approval-requests) already wait in this workspace, or 5 from its machine clients. This error is retryable. | Ask the owner or an admin to review them, then try again. |  |
 | `CURRENCY_CHANGE_LIMIT` | 429 | The workspace changed its [currency](https://docs.abusezero.com/docs/api-reference/billing#change-the-currency) several times today. | Try again tomorrow. |  |
-| `CODE_ATTEMPTS_EXCEEDED` | 429 | Too many Enterprise plan codes were tried in the last hour. | Try again in an hour. |  |
+| `CODE_ATTEMPTS_EXCEEDED` | 429 | Too many custom plan codes were tried in the last hour. | Try again in an hour. |  |
 | `EXPORT_LIMIT` | 429 | The workspace, or you, requested as many [workspace data exports](https://docs.abusezero.com/docs/api-reference/workspace-exports) as the limits allow. | Try again at the time the message gives. |  |
 
 Test events have their own limit of 10 per [webhook endpoint](https://docs.abusezero.com/docs/api-reference/webhook-endpoints#send-a-test-event) an hour, and [resends](https://docs.abusezero.com/docs/api-reference/webhook-deliveries#resend-a-webhook-delivery) a limit of 60 per endpoint an hour. Both are also returned as `RATE_LIMITED`.
@@ -224,6 +224,7 @@ A skipped evaluation isn't an error: `POST /v1/evaluations` returns `200` with `
 | `insufficient_credits` | The workspace owner adds credits in **Workspace settings → Usage** or changes plan in **Workspace settings → Subscription**. |
 | `billing_overdue` | The workspace owner settles the overdue payment in **Workspace settings → Billing**. |
 | `benefit_paused` | The workspace is over its plan's limits. The owner reduces usage or changes plan. |
+| `usage_limit_reached` | The workspace has reached its usage limit. Contact support@abusezero.com to raise it. |
 | `service_inactive` | The workspace can't run evaluations right now. The workspace owner contacts AbuseZero support with the workspace ID (`74999074913993548694`). |
 
 ## Browser data statuses
