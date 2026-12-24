@@ -3,7 +3,7 @@
   "owner": {
     "name": "AbuseZero",
     "email": "support@abusezero.com",
-    "url": "https://abusezero.com"
+    "url": "https://abusezero.com/?utm_source=github&utm_medium=readme"
   },
   "description": "The AbuseZero skill: set up, run and monitor AbuseZero, the abuse prevention API for SaaS.",
   "plugins": [

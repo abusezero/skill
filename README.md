@@ -32,9 +32,9 @@ Copy `skills/abusezero` into the agent's skills folder, or point the agent's own
 
 Docs pages and help articles aren't copied in. The skill lists them, and agents read each one through AbuseZero's public API, which needs no key.
 
-## Always current
+## Keep it current
 
-abusezero.com is the skill's source, and this repository is a copy of it, updated with every release. The whole skill is also at https://abusezero.com/skill.md. Agents check for a newer skill before each task with `npx abusezero@latest skill status`.
+abusezero.com is the skill's source, and this repository is a copy of it. The whole skill is also at https://abusezero.com/skill.md. Agents check for a newer skill before each task with `npx abusezero@latest skill status`.
 
 ## License
 
@@ -42,6 +42,6 @@ This repository's contents are licensed under the [MIT License](LICENSE), includ
 
 ## Learn more
 
-- Developer docs: https://docs.abusezero.com/docs
-- The skill in the developer docs: https://docs.abusezero.com/docs/tools/skill
+- [Developer docs](https://docs.abusezero.com/docs?utm_source=github&utm_medium=readme)
+- [The skill in the developer docs](https://docs.abusezero.com/docs/tools/skill?utm_source=github&utm_medium=readme)
 - Support: support@abusezero.com
