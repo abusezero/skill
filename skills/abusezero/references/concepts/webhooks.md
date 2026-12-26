@@ -11,7 +11,7 @@ Webhooks send AbuseZero events to HTTPS endpoints the workspace adds: each compl
 - **Retries.** Failed attempts are retried on a schedule. An endpoint whose counted deliveries all fail for several days is disabled (`disabled_reason: "failures"`), and deliveries that weren't sent while it was disabled show `not_sent`.
 - **Public addresses only.** AbuseZero sends only to HTTPS URLs on public host names, and doesn't send from a fixed list of addresses: check signatures instead of filtering by address.
 - **Included on every plan.** Deliveries never use credits. Resends and test events each have an hourly limit per endpoint, and deliveries a daily limit per workspace; past the daily limit, the rest of that day's deliveries end as `not_sent` with `daily_limit`. Read the current numbers on https://docs.abusezero.com/docs/concepts/webhooks#deliveries-and-limits.
-- **AbuseZero's own format.** Payloads come only from AbuseZero's public envelopes. New event types can be added within `v1`, so the endpoint replies `2xx` to types it doesn't handle.
+- **New event types.** They can be added within `v1`, so the endpoint replies `2xx` to types it doesn't handle.
 
 ## Endpoints
 

@@ -36,8 +36,8 @@ You do everything before and after. The person authorizes or pays in these eight
 | Reviewing and paying for agent onboarding | Agree the plan, the period or credit pack and the workspace name in chat, then start the session | Checks and changes each detail, signs in or signs up, pays | Set up everything else |
 | Giving an agent more access | Ask for the missing scope | Approves it on the same approval screen, with no payment | Retry the refused action |
 | Creating another workspace | Agree the details and run `setup`, as for onboarding | Signs in and pays, like onboarding | Set up the new workspace |
-| Upgrading with no saved payment method | Make a billing approval link with `"kind": "upgrade"` and the plan and period (`abusezero_create_billing_approval_link`) | Signs in, adds a payment method and pays on one screen | Read the link's status until it's `completed`, then carry on |
-| Adding a card | Make a billing approval link with `"kind": "add_payment_method"` | Signs in and enters the payment method there | Read the link's status until it's `completed`, then carry on |
+| Upgrading with no saved payment method | Make a billing approval link with `"kind": "upgrade"` and the plan and period (`abusezero_create_billing_approval_link`). A machine client can't: ask the owner to add a card in Workspace settings → Billing. | Signs in, adds a payment method and pays on one screen | Read the link's status until it's `completed`, then carry on |
+| Adding a card | Make a billing approval link with `"kind": "add_payment_method"`. A machine client can't: ask the owner to add a card in Workspace settings → Billing. | Signs in and enters the payment method there | Read the link's status until it's `completed`, then carry on |
 | Confirming a charge when the bank asks | Give them the payment's `payment_page_url` | Confirms the charge with their bank | Carry on once it's paid |
 
 Each screen covers only the request it was made for, at the access and amount shown. It's single use. It ends on a success or decline state with nothing to click: it says you have it from here, and the page can be closed. After a decline, ask before you send a new link. When a link expires, offer a new one.
@@ -84,7 +84,7 @@ When the person asks you to do one of these, explain that it's theirs to do in t
 
 ## 4. The person's agents are theirs
 
-People are responsible for their own agents. AbuseZero protects against outsiders, such as phishing and someone else's agent, never against the customer's own agent acting for them. Never add a check, a delay or a confirmation that only exists to stop the person's own agents from working, in AbuseZero or in the product you're building.
+People are responsible for their own agents. In the product you're building, never add a check, a delay or a confirmation that only exists to stop the person's own agents from working.
 
 Member suspension, member restoration and **Revoke all integration access** require the person to act directly in the dashboard. Do not initiate, automate or complete those controls, including through browser access. Give the dashboard location and let the person perform the action.
 

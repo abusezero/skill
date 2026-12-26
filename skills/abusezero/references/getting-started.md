@@ -94,7 +94,7 @@ On Windows, if the app can't find `npx`, use `"command": "cmd"` with `"args": ["
 
 Before anyone signs in, connect to the public endpoint, `https://mcp.abusezero.com/mcp/public`. It offers only the public tools, such as plans and prices, docs and help, and starting agent onboarding. `https://mcp.abusezero.com/mcp` asks for a sign-in or a key first. The local server offers the public tools until there's a sign-in.
 
-An OAuth connection with one workspace uses it automatically. Otherwise, tools return `WORKSPACE_REQUIRED` until you call `abusezero_list_workspaces`, then `abusezero_select_workspace`; the choice is remembered for the connection. `abusezero_get_connection_context` shows the workspace in use and where it came from. The MCP server's instructions also carry the latest skill version.
+A new OAuth connection with one workspace uses it automatically. Otherwise, or after the person leaves the workspace it was using, tools return `WORKSPACE_REQUIRED` until you call `abusezero_list_workspaces`, then `abusezero_select_workspace`; the choice is remembered for the connection. The result of every change names its workspace, as `workspace_id` and `workspace_name`. `abusezero_get_connection_context` shows the workspace in use and where it came from. The MCP server's instructions also carry the latest skill version.
 
 ## Choose the workspace
 

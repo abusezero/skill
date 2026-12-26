@@ -48,7 +48,7 @@ Read more: https://docs.abusezero.com/docs/api-reference/billing#currencies
 | Confirm a charge when the bank asks | The owner, on the page at the payment's `payment_page_url` | One of the eight moments |
 | Cancel, downgrade (including Pro or Scale to Builder), switch yearly to monthly, move to a higher plan on a shorter billing period | The owner, in the dashboard | Never through the API |
 
-The owner's billing actions, such as payments, invoices and payment methods, work over a person's sign-in only when that person is the workspace owner. A machine client counts as the owner only if the owner created it. It never holds `operations:management`, but it can still ask for anything in the table the owner approves. Admins and other members can't manage billing.
+The owner's billing actions, such as payments, invoices and payment methods, work over a person's sign-in only when that person is the workspace owner. A machine client counts as the owner only if the owner created it in the dashboard, or asked for it through their own agent and approved it. One that someone else's agent or another machine client asked for doesn't, even after the owner approves it. A machine client never holds `operations:management`, but it can still ask for anything in the table the owner approves. Admins and other members can't manage billing.
 
 Nothing you ask for changes or charges anything until the owner approves it on AbuseZero's own page: `references/concepts/approval-requests.md`. The owner can pick another payment method there when one is declined, and confirm the charge with their bank.
 

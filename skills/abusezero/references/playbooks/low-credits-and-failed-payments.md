@@ -22,7 +22,7 @@ With a saved payment method, while you act for the owner:
 - **Auto-reload.** Agree when it runs (`usage_percent`) and the amount with the person. Then ask for it and give the owner the `approval_url`. Once they approve it, it charges the default payment method on its own. In `INR`, it charges a card, so a workspace that pays only by UPI needs a card first: you get `PAYMENT_METHOD_REQUIRED`, and the billing approval link below adds one.
 - **The low-credit alert** emails the workspace on its own before credits run out at the current pace, while auto-reload is off. There's nothing to set.
 
-Without a saved payment method, make a billing approval link with `"kind": "add_payment_method"` (`abusezero_create_billing_approval_link`) and give it to the owner (one of the eight moments). Read the link's status, and carry on once it's `completed`.
+Without a saved payment method, ask the owner to add a card in Workspace settings → Billing. When the owner signed you in, you can make a billing approval link with `"kind": "add_payment_method"` (`abusezero_create_billing_approval_link`) instead and give it to them (one of the eight moments). Read the link's status, and carry on once it's `completed`.
 
 ## 3. Upgrade
 

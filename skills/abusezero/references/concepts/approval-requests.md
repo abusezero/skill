@@ -50,7 +50,7 @@ A request waits for one hour when a person's sign-in asked, and for 24 hours whe
 
 ## When a machine client asks
 
-A machine client never holds `operations:management`. It can still ask for what a person approves, apart from a workspace data export, which needs a person's sign-in. Billing requests need a machine client the workspace owner created.
+A machine client never holds `operations:management`. It can still ask for what a person approves, apart from a workspace data export, which needs a person's sign-in. Billing requests come only from the workspace owner. A machine client counts as the owner only if the owner created it in the dashboard, or asked for it through their own agent and approved it.
 
 AbuseZero emails and notifies the people who can approve the request, with a link to review it. Give the link too when you're chatting with one of them.
 

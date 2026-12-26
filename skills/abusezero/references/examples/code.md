@@ -45,7 +45,7 @@ export async function POST(request: Request) {
 }
 ```
 
-Read the visitor's address from the proxy the product trusts; the forwarded header shown is only an example.
+Read the visitor's address from the proxy the product trusts.
 
 ### Report an outcome
 
@@ -361,7 +361,7 @@ Or the local server, which uses the CLI's sign-in and needs Node.js 22 or later:
 
 On Windows, if the app can't find `npx`, use `"command": "cmd"` with `"args": ["/c", "npx", "-y", "abusezero@latest", "mcp"]`.
 
-A signed-in connection with one workspace uses it automatically. Otherwise, call `abusezero_list_workspaces`, then `abusezero_select_workspace` with `{ "workspace_id": "23242363925858861765" }`. The choice is remembered for the connection. Tool inputs are the REST endpoint's request fields, path IDs included, and every change takes an `idempotency_key`:
+A new signed-in connection with one workspace uses it automatically. Otherwise, call `abusezero_list_workspaces`, then `abusezero_select_workspace` with `{ "workspace_id": "23242363925858861765" }`. The choice is remembered for the connection. Tool inputs are the REST endpoint's request fields, path IDs included, and every change takes an `idempotency_key`:
 
 ```json
 {

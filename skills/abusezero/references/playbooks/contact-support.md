@@ -29,7 +29,7 @@ Read the exact fields of each action from `references/tables/actions.md` or the 
 
 ## A lost sign-in factor
 
-When the person loses their two-factor device and backup codes, they ask for account recovery themselves, from the sign-in page. AbuseZero's team reviews each case. Email possession alone never resets two-factor. You can't do this for them.
+When the person loses their two-factor device and backup codes, they ask for account recovery themselves, by email to support@abusezero.com from their account's email address. AbuseZero's team reviews each request. You can't do this for them.
 
 ## After you write
 

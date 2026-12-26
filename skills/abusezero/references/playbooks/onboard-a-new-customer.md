@@ -15,7 +15,7 @@ Use this when the person has no AbuseZero account yet. You prepare everything in
 4. Read the exact price of that choice from the price read (`GET https://api.abusezero.com/v1/public/pricing/quote` with `plan` and `interval`, or with `plan=payg` and the pack's `amount`). The server works out the total. Tell the person the amount it returned, never one you added up. When the person chose Builder without naming an amount, there's nothing to quote: the screen shows the default pack and what's due, and they can change it there.
 5. The same read returns `agent_setup_bonus_credits`: the agent setup bonus for that plan and period. Tell the person it's added after their first payment, because you're setting the workspace up for them.
 
-Never talk a person out of a plan they want, and never promise a price, an allowance or credits the API didn't return.
+Never promise a price, an allowance or credits the API didn't return.
 
 ## 2. Start the onboarding session
 

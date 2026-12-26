@@ -163,4 +163,8 @@ Each entry gives the symptom, the calls that check it, and the fix. Every error 
 
 **`skill install` says a file failed its check.** A download didn't match the manifest's digest, so nothing was written. Run the command again. If it keeps failing, check the network for a proxy that rewrites responses.
 
+**`skill install` says it skipped a folder.** That `abusezero` folder links to a folder that has other files in it, or to a file, so the command left it alone. Any folder it doesn't name was still installed. Ask the person before you remove the link, then run the command again. Use `--global` only when the message suggests it and the person agrees, because it installs the skill for the whole machine.
+
+**`skill install` says it left AGENTS.md as it is.** The project's AGENTS.md links to a file outside the project, so the command didn't add the AbuseZero section, or a pointer to it in CLAUDE.md or the other instruction files. The skill itself is installed. To keep the section in this project, ask the person whether to replace the link with a file of its own, then run the command again. The command also leaves CLAUDE.md or another instruction file as it is when that file links outside the project.
+
 **A CLI command says the skill is out of date.** Run `npx abusezero@latest skill install`, then read SKILL.md again.

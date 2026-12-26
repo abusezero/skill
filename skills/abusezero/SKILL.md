@@ -2,7 +2,7 @@
 name: abusezero
 description: Set up, run and monitor AbuseZero, the abuse prevention API for SaaS, for the person you work for. Use it for any task that touches AbuseZero, the abusezero npm or PyPI package, the abusezero/abusezero-php Composer package, the abusezero gem, the Go module, the CLI or the MCP server, or protecting free trials, free plans, sign-up credits, referral bonuses and offers from repeat claims through extra accounts.
 metadata:
-  version: "8b55677df588"
+  version: "7b86e9777f15"
   homepage: "https://abusezero.com/skill"
 ---
 
@@ -35,7 +35,7 @@ The support guide links back here for setup, integration changes and authenticat
 - **Test before a policy decides live claims.** Replay it against past traffic, simulate it, run dry-run evaluations, and observe before you protect.
 - **Use the APIs, never the pages.** Everything public comes from `https://api.abusezero.com/v1/public/` with no key; everything else from the signed-in API, MCP server or CLI. Never scrape a web page. Prices, limits, credits and versions change: fetch them, never assume them.
 - **Refused for a role?** The member you act for can't do that. Ask the workspace owner or an admin. **Missing a scope?** Ask the person for more access on the approval screen.
-- **The person's agents are theirs.** Never add checks that stop the person's own agents; AbuseZero's protections are against outsiders.
+- **The person's agents are theirs.** Never add checks that stop the person's own agents.
 
 ## Decide what to do
 

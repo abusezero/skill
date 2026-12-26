@@ -79,7 +79,7 @@ The person's own sign-in and security are theirs, in the dashboard. Give them th
 
 ## The person lost their two-factor device
 
-They ask for account recovery from the sign-in page; AbuseZero's team reviews it. You can't do it for them.
+They sign in with one of their backup codes. If those are gone too, they email support@abusezero.com from their account's email address and ask for account recovery. AbuseZero's team reviews each request. You can't do it for them.
 
 ## "Someone left the team"
 

@@ -17,7 +17,7 @@ Members are the people in a workspace. Each workspace has exactly one owner. Rol
 | Reveal personal identifiers | Reading retained evidence; exports with evidence |
 | Export data | Evaluation exports |
 | Delete matching history | User-history deletions and their dry runs |
-| Manage integrations, lists, and imports | Allow and block lists, custom identifiers, imports, outcome reports, dry-run evaluations, simulations, replays and audit logs |
+| Manage integrations, lists, and imports | Allow and block lists, custom identifiers, imports, outcome reports, evaluations, dry-run evaluations, simulations, replays and audit logs |
 | Publish policies and benefits | Creating, changing and deleting custom policies and benefits |
 | Create and revoke keys | API keys and machine clients |
 | Manage members | Inviting, changing and removing members, and resending or canceling invitations. The owner and admins only; it can't be granted |

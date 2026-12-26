@@ -106,7 +106,7 @@ Yes. The audit trail, **Developers → OAuth apps** and the request logs show wh
 **Developers → OAuth apps → Disconnect**. Its access ends at once. If it created API keys or machine clients that still work in the open workspace, the same dialog lists them, so the person can choose which to revoke too. Disconnecting through the API, the MCP server or the CLI doesn't revoke what it created.
 
 **Can the person limit what their agent does?**
-Yes, with the controls they already have: they choose the agent's scopes on the approval screen, the agent never does more than their own role allows, and they can disconnect it at any time. Respect a limit they set, and don't build other guardrails against their own agent.
+Yes, with the controls they already have: they choose the agent's scopes on the approval screen, the agent never does more than their own role allows, and they can disconnect it at any time. Respect a limit they set, and don't add others they didn't ask for.
 
 **Is the agent's sign-in permanent?**
 It renews whenever it's used and ends after a year unused, or on disconnect, a password reset, signing out everywhere, or leaving the workspace.
